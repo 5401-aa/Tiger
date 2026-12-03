@@ -14,6 +14,7 @@
 body {
     margin: 0;
     min-height: 100vh;
+    padding: 30px 15px;
     font-family: "Microsoft JhengHei", sans-serif;
     background: linear-gradient(135deg, #fff8e7, #e8d4b5);
     display: flex;
@@ -23,52 +24,52 @@ body {
 }
 
 .container {
-    width: 90%;
-    max-width: 550px;
+    width: 100%;
+    max-width: 800px;
     text-align: center;
-    padding: 40px 25px;
-    background: rgba(255,255,255,0.85);
+    padding: 35px 25px;
+    background: white;
     border-radius: 30px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
 }
 
 h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
+    font-size: 32px;
     color: #805b30;
 }
 
 .subtitle {
     font-size: 18px;
     line-height: 1.8;
-    margin-bottom: 35px;
 }
 
 .menu-button {
     display: block;
     width: 100%;
-    padding: 22px 15px;
+    padding: 22px;
     margin: 20px 0;
+    border: none;
     border-radius: 18px;
     color: white;
     text-decoration: none;
-    font-size: 23px;
+    font-family: inherit;
+    font-size: 24px;
     font-weight: bold;
+    cursor: pointer;
     box-shadow: 0 5px 12px rgba(0,0,0,0.15);
     transition: all 0.3s ease;
 }
 
 .menu-button:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    filter: brightness(1.08);
+    transform: translateY(-4px);
+    filter: brightness(1.1);
 }
 
 .story {
     background: linear-gradient(135deg, #d49b45, #b87930);
 }
 
-.game1 {
+.interactive {
     background: linear-gradient(135deg, #649e83, #39745e);
 }
 
@@ -78,25 +79,45 @@ h1 {
 
 .description {
     display: block;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: normal;
     margin-top: 8px;
 }
 
-footer {
-    margin-top: 35px;
-    font-size: 13px;
-    color: #927c63;
+#videoBox {
+    display: none;
+    margin: 20px 0;
 }
 
-@media (max-width: 480px) {
-    h1 {
-        font-size: 28px;
-    }
+.video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: 15px;
+    overflow: hidden;
+}
 
-    .menu-button {
-        font-size: 20px;
-    }
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.close-button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #805b30;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #927c63;
 }
 </style>
 </head>
@@ -108,28 +129,60 @@ footer {
     <h1>AI 互動探索世界</h1>
 
     <p class="subtitle">
-        歡迎來到我們的互動學習網站<br>
-        開啟一段有趣的探索旅程
+        歡迎來到互動學習網站<br>
+        一起開啟有趣的探索旅程
     </p>
 
-    <a href="story.html" class="menu-button story">
+    <!-- 第一個按鈕：直接播放影片 -->
+    <button class="menu-button story"
+            onclick="playVideo()">
         🎬 故事影片
         <span class="description">
-            觀賞精彩的故事影片
+            點擊播放 YouTube 影片
         </span>
-    </a>
+    </button>
 
-    <a href="game1.html" class="menu-button game1">
-        🌐 互動體驗
+    <!-- YouTube 內嵌播放器 -->
+    <div id="videoBox">
+
+        <div class="video">
+            <iframe
+                id="youtubeVideo"
+                title="YouTube 故事影片"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <button class="close-button"
+                onclick="closeVideo()">
+            ✕ 關閉影片
+        </button>
+
+        <p>
+            <a href="https://www.youtube.com/watch?v=y9puMpiYoE8"
+               target="_blank" rel="noopener noreferrer">
+                影片無法播放？前往 YouTube 觀看
+            </a>
+        </p>
+
+    </div>
+
+    <!-- 第二個按鈕：互動網頁 -->
+    <a href="gamel.html"
+       class="menu-button interactive">
+        🌐 互動網頁
         <span class="description">
-            開啟你的互動探索旅程
+            開啟有趣的互動體驗
         </span>
     </a>
 
-    <a href="game2.html" class="menu-button game">
+    <!-- 第三個按鈕：網頁小遊戲 -->
+    <a href="game2.html"
+       class="menu-button game">
         🎮 趣味小遊戲
         <span class="description">
-            一起來挑戰有趣的小遊戲
+            一起來挑戰小遊戲
         </span>
     </a>
 
@@ -138,6 +191,28 @@ footer {
     </footer>
 
 </div>
+
+<script>
+function playVideo() {
+    const box = document.getElementById("videoBox");
+    const video = document.getElementById("youtubeVideo");
+
+    box.style.display = "block";
+
+    if (!video.getAttribute("src")) {
+        video.src =
+        "https://www.youtube.com/embed/y9puMpiYoE8?autoplay=1&rel=0";
+    }
+}
+
+function closeVideo() {
+    document.getElementById("youtubeVideo")
+        .removeAttribute("src");
+
+    document.getElementById("videoBox")
+        .style.display = "none";
+}
+</script>
 
 </body>
 </html>
