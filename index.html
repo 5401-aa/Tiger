@@ -1,218 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>虎爺守護你｜AI學習互動網站</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 30px 15px;
-    font-family: "Microsoft JhengHei", sans-serif;
-    background: linear-gradient(135deg, #fff8e7, #e8d4b5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #59452f;
-}
-
-.container {
-    width: 100%;
-    max-width: 800px;
-    text-align: center;
-    padding: 35px 25px;
-    background: white;
-    border-radius: 30px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
-}
-
-h1 {
-    font-size: 32px;
-    color: #805b30;
-}
-
-.subtitle {
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-.menu-button {
-    display: block;
-    width: 100%;
-    padding: 22px;
-    margin: 20px 0;
-    border: none;
-    border-radius: 18px;
-    color: white;
-    text-decoration: none;
-    font-family: inherit;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
-    transition: all 0.3s ease;
-}
-
-.menu-button:hover {
-    transform: translateY(-4px);
-    filter: brightness(1.1);
-}
-
-.story {
-    background: linear-gradient(135deg, #d49b45, #b87930);
-}
-
-.interactive {
-    background: linear-gradient(135deg, #649e83, #39745e);
-}
-
-.game {
-    background: linear-gradient(135deg, #a48ac5, #785ba5);
-}
-
-.description {
-    display: block;
-    font-size: 15px;
-    font-weight: normal;
-    margin-top: 8px;
-}
-
-#videoBox {
-    display: none;
-    margin: 20px 0;
-}
-
-.video {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: black;
-    border-radius: 15px;
-    overflow: hidden;
-}
-
-iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-.close-button {
-    margin-top: 15px;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 12px;
-    background: #805b30;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-footer {
-    margin-top: 30px;
-    font-size: 13px;
-    color: #927c63;
-}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(145deg,#fff4d8,#eac49b);font-family:system-ui,'Microsoft JhengHei',sans-serif;color:#654329}.container{width:min(100%,760px);padding:30px 24px;background:#fffaf0;border:2px solid #d8ad65;border-radius:26px;text-align:center;box-shadow:0 12px 36px #75451e22}.tiger{font-size:76px;line-height:1.2}h1{font-size:clamp(30px,6vw,44px);color:#963e28;margin:12px 0}.subtitle{line-height:1.9;margin-bottom:26px}.menu-button{display:block;width:100%;border:0;border-radius:16px;padding:19px 12px;margin:16px 0;color:white;text-decoration:none;font:inherit;font-size:22px;font-weight:700;cursor:pointer;transition:transform .2s,filter .2s}.menu-button:hover{transform:translateY(-3px);filter:brightness(1.08)}.menu-button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #176fa0;outline-offset:4px}.story{background:#a5482c}.interactive{background:#47785e}.game{background:#78578f}.description{display:block;font-size:15px;font-weight:400;margin-top:6px}.video{aspect-ratio:16/9;background:#171717;border-radius:14px;overflow:hidden}.video iframe{width:100%;height:100%;border:0}.close{margin:12px;padding:10px 22px;border:0;border-radius:20px;background:#805b30;color:white;cursor:pointer;font:inherit}#videoBox a{color:#805b30}footer{margin-top:26px;font-size:13px;color:#80674e}
 </style>
 </head>
-
-<body>
-
-<div class="container">
-
-    <h1><title>虎爺守護你｜AI學習互動網站</title></h1>
-
-    <p class="subtitle">
-        歡迎來到互動學習網站<br>
-        一起開啟有趣的探索旅程
-    </p>
-
-    <!-- 第一個按鈕：直接播放影片 -->
-    <button class="menu-button story"
-            onclick="playVideo()">
-        🎬 故事影片
-        <span class="description">
-            點擊播放 YouTube 影片
-        </span>
-    </button>
-
-    <!-- YouTube 內嵌播放器 -->
-    <div id="videoBox">
-
-        <div class="video">
-            <iframe
-                id="youtubeVideo"
-                title="YouTube 故事影片"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
-        </div>
-
-        <button class="close-button"
-                onclick="closeVideo()">
-            ✕ 關閉影片
-        </button>
-
-        <p>
-            <a href="https://www.youtube.com/watch?v=y9puMpiYoE8"
-               target="_blank" rel="noopener noreferrer">
-                影片無法播放？前往 YouTube 觀看
-            </a>
-        </p>
-
-    </div>
-
-    <!-- 第二個按鈕：互動網頁 -->
-    <a href="game1.html"
-       class="menu-button interactive">
-        🌐 互動網頁
-        <span class="description">
-            開啟有趣的互動體驗
-        </span>
-    </a>
-
-    <!-- 第三個按鈕：網頁小遊戲 -->
-    <a href="game2.html"
-       class="menu-button game">
-        🎮 趣味小遊戲
-        <span class="description">
-            一起來挑戰小遊戲
-        </span>
-    </a>
-
-    <footer>
-        © 2026 AI互動學習網站
-    </footer>
-
-</div>
-
-<script>
-function playVideo() {
-    const box = document.getElementById("videoBox");
-    const video = document.getElementById("youtubeVideo");
-
-    box.style.display = "block";
-
-    if (!video.getAttribute("src")) {
-        video.src =
-        "https://www.youtube.com/embed/y9puMpiYoE8?autoplay=1&rel=0";
-    }
-}
-
-function closeVideo() {
-    document.getElementById("youtubeVideo")
-        .removeAttribute("src");
-
-    document.getElementById("videoBox")
-        .style.display = "none";
-}
-</script>
-
-</body>
-</html>
+<body><main class="container">
+<div class="tiger" aria-hidden="true">🐯</div>
+<h1>虎爺守護你</h1>
+<p class="subtitle">歡迎來到AI學習互動網站<br>一起開啟有趣的探索旅程</p>
+<button id="play" class="menu-button story" aria-expanded="false" aria-controls="videoBox">🎬 故事影片<span class="description">認識虎爺的傳說故事</span></button>
+<section id="videoBox" hidden><div class="video"><iframe id="player" title="虎爺故事影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button id="close" class="close">✕ 關閉影片</button><p><a href="https://www.youtube.com/watch?v=y9puMpiYoE8" target="_blank" rel="noopener noreferrer">影片無法播放？前往 YouTube 觀看</a></p></section>
+<a href="game1.html" class="menu-button interactive">🐾 虎爺公・心靈好夥伴<span class="description">讓虎爺陪伴你探索生活中的疑問</span></a>
+<a href="game2.html" class="menu-button game">🎮 趣味小遊戲<span class="description">與可愛虎爺一起快樂玩耍</span></a>
+<footer>© 2026 虎爺守護你｜AI學習互動網站</footer>
+</main><script>
+const play=document.getElementById('play'),box=document.getElementById('videoBox'),player=document.getElementById('player');
+play.addEventListener('click',()=>{box.hidden=false;play.setAttribute('aria-expanded','true');if(!player.getAttribute('src'))player.src='https://www.youtube.com/embed/y9puMpiYoE8?autoplay=1&rel=0';});
+document.getElementById('close').addEventListener('click',()=>{player.removeAttribute('src');box.hidden=true;play.setAttribute('aria-expanded','false');play.focus();});
+</script></body></html>
